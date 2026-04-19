@@ -1,0 +1,367 @@
+{
+  "articles": [
+    {
+      "id": 1,
+      "designation": "Ordinateur Portable ASUS ROG",
+      "prix_unitaire": 15000,
+      "categorie_id": 1
+    },
+    {
+      "id": 2,
+      "designation": "PC Bureau HP EliteDesk",
+      "prix_unitaire": 9000,
+      "categorie_id": 1
+    },
+    {
+      "id": 3,
+      "designation": "Écran 4K Samsung 27 pouces",
+      "prix_unitaire": 3200,
+      "categorie_id": 1
+    },
+    {
+      "id": 4,
+      "designation": "Clavier Gaming RGB",
+      "prix_unitaire": 750,
+      "categorie_id": 1
+    },
+    {
+      "id": 5,
+      "designation": "Souris Logitech Gaming",
+      "prix_unitaire": 500,
+      "categorie_id": 1
+    },
+    {
+      "id": 6,
+      "designation": "Smartphone iPhone 13",
+      "prix_unitaire": 11000,
+      "categorie_id": 2
+    },
+    {
+      "id": 7,
+      "designation": "Smartphone Samsung Galaxy S23",
+      "prix_unitaire": 9500,
+      "categorie_id": 2
+    },
+    {
+      "id": 8,
+      "designation": "Tablette iPad Air",
+      "prix_unitaire": 8000,
+      "categorie_id": 2
+    },
+    {
+      "id": 9,
+      "designation": "Caméra de surveillance HD",
+      "prix_unitaire": 1200,
+      "categorie_id": 3
+    },
+    {
+      "id": 10,
+      "designation": "Caméra professionnelle 4K Sony",
+      "prix_unitaire": 18000,
+      "categorie_id": 3
+    },
+    {
+      "id": 11,
+      "designation": "Microphone studio Rode",
+      "prix_unitaire": 1500,
+      "categorie_id": 3
+    },
+    {
+      "id": 12,
+      "designation": "Installation réseau informatique",
+      "prix_unitaire": 1000,
+      "categorie_id": 4
+    },
+    {
+      "id": 13,
+      "designation": "Maintenance PC & Serveur",
+      "prix_unitaire": 700,
+      "categorie_id": 4
+    },
+    {
+      "id": 14,
+      "designation": "Configuration caméra de surveillance",
+      "prix_unitaire": 900,
+      "categorie_id": 4
+    },
+    {
+      "id": 15,
+      "designation": "Réparation Smartphone",
+      "prix_unitaire": 400,
+      "categorie_id": 4
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "nom": "Informatique"
+    },
+    {
+      "id": 2,
+      "nom": "Téléphonie"
+    },
+    {
+      "id": 3,
+      "nom": "Vidéo & Audio"
+    },
+    {
+      "id": 4,
+      "nom": "Services & Maintenance"
+    }
+  ],
+  "factures": [
+    {
+      "id": "fact_001",
+      "number": 1001,
+      "client_id": "Oq_s1Svc9z1OuCe_l28",
+      "articles": [
+        { "article_id": 1, "qte": 2, "discount": 0 },
+        { "article_id": 3, "qte": 1, "discount": 0 }
+      ],
+      "total_ht": 33200,
+      "tva": 6640,
+      "total_ttc": 39840,
+      "statut": "Paid",
+      "date_creation": "2025-12-15T10:30:00Z",
+      "deposit_date": "2025-12-15",
+      "collection_date": "2025-12-20",
+      "transfer_type": "Wire Transfer",
+      "validated_by_admin": true,
+      "calc_method": "standard",
+      "global_discount": null,
+      "global_discount_type": null
+    },
+    {
+      "id": "fact_002",
+      "number": 1002,
+      "client_id": "Oq_s1Svc9z1OuCe_l28",
+      "articles": [
+        { "article_id": 6, "qte": 3, "discount": 0 },
+        { "article_id": 8, "qte": 1, "discount": 0 }
+      ],
+      "total_ht": 41000,
+      "tva": 8200,
+      "total_ttc": 49200,
+      "statut": "Paid",
+      "date_creation": "2025-12-22T14:15:00Z",
+      "deposit_date": "2025-12-22",
+      "collection_date": "2025-12-28",
+      "transfer_type": "Credit Card",
+      "validated_by_admin": true,
+      "calc_method": "standard",
+      "global_discount": null,
+      "global_discount_type": null
+    },
+    {
+      "id": "fact_003",
+      "number": 1003,
+      "client_id": "Oq_s1Svc9z1OuCe_l28",
+      "articles": [
+        { "article_id": 2, "qte": 1, "discount": 10 },
+        { "article_id": 4, "qte": 2, "discount": 0 }
+      ],
+      "total_ht": 9450,
+      "tva": 1890,
+      "total_ttc": 11340,
+      "statut": "Paid",
+      "date_creation": "2026-01-08T09:45:00Z",
+      "deposit_date": "2026-01-08",
+      "collection_date": "2026-01-15",
+      "transfer_type": "Wire Transfer",
+      "validated_by_admin": true,
+      "calc_method": "line_discount",
+      "global_discount": null,
+      "global_discount_type": null
+    },
+    {
+      "id": "fact_004",
+      "number": 1004,
+      "client_id": "Oq_s1Svc9z1OuCe_l28",
+      "articles": [
+        { "article_id": 10, "qte": 1, "discount": 0 },
+        { "article_id": 11, "qte": 2, "discount": 0 }
+      ],
+      "total_ht": 21000,
+      "tva": 4200,
+      "total_ttc": 25200,
+      "statut": "Paid",
+      "date_creation": "2026-01-18T16:20:00Z",
+      "deposit_date": "2026-01-18",
+      "collection_date": "2026-01-25",
+      "transfer_type": "Wire Transfer",
+      "validated_by_admin": true,
+      "calc_method": "standard",
+      "global_discount": null,
+      "global_discount_type": null
+    },
+    {
+      "id": "fact_005",
+      "number": 1005,
+      "client_id": "Oq_s1Svc9z1OuCe_l28",
+      "articles": [
+        { "article_id": 12, "qte": 5, "discount": 0 },
+        { "article_id": 13, "qte": 3, "discount": 0 }
+      ],
+      "total_ht": 7100,
+      "tva": 1420,
+      "total_ttc": 8520,
+      "statut": "Paid",
+      "date_creation": "2026-01-25T11:30:00Z",
+      "deposit_date": "2026-01-25",
+      "collection_date": "2026-02-01",
+      "transfer_type": "Cash",
+      "validated_by_admin": true,
+      "calc_method": "standard",
+      "global_discount": null,
+      "global_discount_type": null
+    },
+    {
+      "id": "fact_006",
+      "number": 1006,
+      "client_id": "Oq_s1Svc9z1OuCe_l28",
+      "articles": [
+        { "article_id": 1, "qte": 1, "discount": 0 },
+        { "article_id": 3, "qte": 2, "discount": 0 }
+      ],
+      "total_ht": 21400,
+      "tva": 4280,
+      "total_ttc": 25680,
+      "statut": "Paid",
+      "date_creation": "2026-02-05T13:00:00Z",
+      "deposit_date": "2026-02-05",
+      "collection_date": "2026-02-12",
+      "transfer_type": "Wire Transfer",
+      "validated_by_admin": true,
+      "calc_method": "standard",
+      "global_discount": null,
+      "global_discount_type": null
+    },
+    {
+      "id": "fact_007",
+      "number": 1007,
+      "client_id": "Oq_s1Svc9z1OuCe_l28",
+      "articles": [
+        { "article_id": 7, "qte": 2, "discount": 5 },
+        { "article_id": 9, "qte": 4, "discount": 0 }
+      ],
+      "total_ht": 19300,
+      "tva": 3860,
+      "total_ttc": 23160,
+      "statut": "Paid",
+      "date_creation": "2026-02-12T15:45:00Z",
+      "deposit_date": "2026-02-12",
+      "collection_date": "2026-02-18",
+      "transfer_type": "Credit Card",
+      "validated_by_admin": true,
+      "calc_method": "line_discount",
+      "global_discount": null,
+      "global_discount_type": null
+    },
+    {
+      "id": "fact_008",
+      "number": 1008,
+      "client_id": "Oq_s1Svc9z1OuCe_l28",
+      "articles": [
+        { "article_id": 14, "qte": 6, "discount": 0 },
+        { "article_id": 15, "qte": 8, "discount": 0 }
+      ],
+      "total_ht": 8600,
+      "tva": 1720,
+      "total_ttc": 10320,
+      "statut": "Paid",
+      "date_creation": "2026-02-20T10:15:00Z",
+      "deposit_date": "2026-02-20",
+      "collection_date": "2026-02-27",
+      "transfer_type": "Check",
+      "validated_by_admin": true,
+      "calc_method": "standard",
+      "global_discount": null,
+      "global_discount_type": null
+    },
+    {
+      "id": "fact_009",
+      "number": 1009,
+      "client_id": "Oq_s1Svc9z1OuCe_l28",
+      "articles": [
+        { "article_id": 5, "qte": 10, "discount": 0 },
+        { "article_id": 4, "qte": 5, "discount": 0 }
+      ],
+      "total_ht": 8750,
+      "tva": 1750,
+      "total_ttc": 10500,
+      "statut": "Paid",
+      "date_creation": "2026-03-03T14:30:00Z",
+      "deposit_date": "2026-03-03",
+      "collection_date": "2026-03-10",
+      "transfer_type": "Wire Transfer",
+      "validated_by_admin": true,
+      "calc_method": "standard",
+      "global_discount": null,
+      "global_discount_type": null
+    },
+    {
+      "id": "fact_010",
+      "number": 1010,
+      "client_id": "Oq_s1Svc9z1OuCe_l28",
+      "articles": [
+        { "article_id": 1, "qte": 3, "discount": 0 },
+        { "article_id": 2, "qte": 2, "discount": 0 },
+        { "article_id": 3, "qte": 3, "discount": 0 }
+      ],
+      "total_ht": 87600,
+      "tva": 17520,
+      "total_ttc": 105120,
+      "statut": "Paid",
+      "date_creation": "2026-03-10T09:00:00Z",
+      "deposit_date": "2026-03-10",
+      "collection_date": "2026-03-17",
+      "transfer_type": "Wire Transfer",
+      "validated_by_admin": true,
+      "calc_method": "standard",
+      "global_discount": null,
+      "global_discount_type": null
+    },
+    {
+      "id": "fact_011",
+      "number": 1011,
+      "client_id": "Oq_s1Svc9z1OuCe_l28",
+      "articles": [
+        { "article_id": 6, "qte": 4, "discount": 0 },
+        { "article_id": 7, "qte": 3, "discount": 0 }
+      ],
+      "total_ht": 70500,
+      "tva": 14100,
+      "total_ttc": 84600,
+      "statut": "Paid",
+      "date_creation": "2026-03-18T16:45:00Z",
+      "deposit_date": "2026-03-18",
+      "collection_date": "2026-03-25",
+      "transfer_type": "Credit Card",
+      "validated_by_admin": true,
+      "calc_method": "standard",
+      "global_discount": null,
+      "global_discount_type": null
+    },
+    {
+      "id": "fact_012",
+      "number": 1012,
+      "client_id": "Oq_s1Svc9z1OuCe_l28",
+      "articles": [
+        { "article_id": 10, "qte": 2, "discount": 0 },
+        { "article_id": 11, "qte": 1, "discount": 0 }
+      ],
+      "total_ht": 37500,
+      "tva": 7500,
+      "total_ttc": 45000,
+      "statut": "Paid",
+      "date_creation": "2026-03-25T11:20:00Z",
+      "deposit_date": "2026-03-25",
+      "collection_date": "2026-03-31",
+      "transfer_type": "Wire Transfer",
+      "validated_by_admin": true,
+      "calc_method": "standard",
+      "global_discount": null,
+      "global_discount_type": null
+    }
+  ]
+}

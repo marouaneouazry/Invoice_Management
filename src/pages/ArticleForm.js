@@ -1,0 +1,240 @@
+import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { addArticle, getCategories } from "../services/firebaseService";
+import { useFormik } from "formik";
+import * as Yup from "yup";
+
+export default function ArticleForm() {
+  const navigate = useNavigate();
+  const [categories, setCategories] = useState([]);
+
+  useEffect(() => {
+    const loadCategories = async () => {
+      const c = await getCategories();
+      const categoriesArray = Object.entries(c || {}).map(([id, category]) => ({ id, ...category }));
+      setCategories(categoriesArray);
+    };
+    loadCategories();
+  }, []);
+
+  const formik = useFormik({
+    initialValues: {
+      designation: "",
+      prix_unitaire: "",
+      categorie_id: ""
+    },
+    validationSchema: Yup.object({
+      designation: Yup.string().required("Designation required"),
+      prix_unitaire: Yup.number().required("Unit price required").positive("Must be positive"),
+      categorie_id: Yup.string().required("Category required")
+    }),
+    onSubmit: async (values, { resetForm }) => {
+      await addArticle({
+        designation: values.designation,
+        prix_unitaire: parseFloat(values.prix_unitaire),
+        categorie_id: parseInt(values.categorie_id)
+      });
+      resetForm();
+      navigate("/admin/articles");
+    }
+  });
+
+  return (
+    <div style={{ 
+      minHeight: "100vh", 
+      background: "#0A0A0A",
+      backgroundImage: `
+        radial-gradient(circle at 20% 50%, rgba(0, 212, 255, 0.03) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(123, 47, 247, 0.03) 0%, transparent 50%),
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px)
+      `,
+      backgroundSize: "100% 100%, 100% 100%, 50px 50px, 50px 50px",
+      backgroundPosition: "0 0, 0 0, 0 0, 0 0",
+      padding: "120px 80px 60px",
+      color: "#ffffff"
+    }}>
+      <h1 style={{ 
+        fontSize: 48, 
+        fontWeight: 200, 
+        letterSpacing: -2,
+        marginBottom: 60
+      }}>
+        ADD ARTICLE
+      </h1>
+
+      <div style={{ 
+        background: "rgba(20, 20, 25, 0.6)",
+        backdropFilter: "blur(20px)",
+        borderRadius: 16,
+        padding: 40,
+        boxShadow: "0 8px 32px rgba(0, 0, 0, 0.3), 0 2px 8px rgba(0, 0, 0, 0.2)",
+        maxWidth: "600px"
+      }}>
+        <form onSubmit={formik.handleSubmit}>
+          <div style={{ marginBottom: 20 }}>
+            <label style={{ fontSize: 14, fontWeight: 300, letterSpacing: 1, opacity: 0.6, display: "block", marginBottom: 8 }}>Designation</label>
+            <input
+              name="designation"
+              placeholder="Designation"
+              onChange={formik.handleChange}
+              value={formik.values.designation}
+              style={{ 
+                display: "block", 
+                width: "100%", 
+                padding: "16px 20px",
+                background: "rgba(255, 255, 255, 0.05)",
+                border: "1px solid rgba(255, 255, 255, 0.1)",
+                borderRadius: 12,
+                color: "#ffffff",
+                fontSize: 16,
+                fontWeight: 300,
+                letterSpacing: 0.5,
+                outline: "none",
+                marginBottom: 8,
+                transition: "all 0.3s ease",
+                boxSizing: "border-box"
+              }}
+              onFocus={(e) => {
+                e.target.style.borderColor = "rgba(0, 212, 255, 0.5)";
+                e.target.style.background = "rgba(255, 255, 255, 0.08)";
+              }}
+              onBlur={(e) => {
+                e.target.style.borderColor = "rgba(255, 255, 255, 0.1)";
+                e.target.style.background = "rgba(255, 255, 255, 0.05)";
+              }}
+            />
+            {formik.errors.designation && <p style={{ color: "#ff6b6b", fontSize: 14, fontWeight: 300 }}>{formik.errors.designation}</p>}
+          </div>
+
+          <div style={{ marginBottom: 20 }}>
+            <label style={{ fontSize: 14, fontWeight: 300, letterSpacing: 1, opacity: 0.6, display: "block", marginBottom: 8 }}>Unit Price</label>
+            <input
+              name="prix_unitaire"
+              type="number"
+              placeholder="Unit Price"
+              onChange={formik.handleChange}
+              value={formik.values.prix_unitaire}
+              style={{ 
+                display: "block", 
+                width: "100%", 
+                padding: "16px 20px",
+                background: "rgba(255, 255, 255, 0.05)",
+                border: "1px solid rgba(255, 255, 255, 0.1)",
+                borderRadius: 12,
+                color: "#ffffff",
+                fontSize: 16,
+                fontWeight: 300,
+                letterSpacing: 0.5,
+                outline: "none",
+                marginBottom: 8,
+                transition: "all 0.3s ease",
+                boxSizing: "border-box"
+              }}
+              onFocus={(e) => {
+                e.target.style.borderColor = "rgba(0, 212, 255, 0.5)";
+                e.target.style.background = "rgba(255, 255, 255, 0.08)";
+              }}
+              onBlur={(e) => {
+                e.target.style.borderColor = "rgba(255, 255, 255, 0.1)";
+                e.target.style.background = "rgba(255, 255, 255, 0.05)";
+              }}
+            />
+            {formik.errors.prix_unitaire && <p style={{ color: "#ff6b6b", fontSize: 14, fontWeight: 300 }}>{formik.errors.prix_unitaire}</p>}
+          </div>
+
+          <div style={{ marginBottom: 30 }}>
+            <label style={{ fontSize: 14, fontWeight: 300, letterSpacing: 1, opacity: 0.6, display: "block", marginBottom: 8 }}>Category</label>
+            <select
+              name="categorie_id"
+              onChange={formik.handleChange}
+              value={formik.values.categorie_id}
+              style={{ 
+                display: "block", 
+                width: "100%", 
+                padding: "16px 20px",
+                background: "rgba(255, 255, 255, 0.05)",
+                border: "1px solid rgba(255, 255, 255, 0.1)",
+                borderRadius: 12,
+                color: "#ffffff",
+                fontSize: 16,
+                fontWeight: 300,
+                letterSpacing: 0.5,
+                outline: "none",
+                marginBottom: 8,
+                transition: "all 0.3s ease",
+                boxSizing: "border-box"
+              }}
+              onFocus={(e) => {
+                e.target.style.borderColor = "rgba(0, 212, 255, 0.5)";
+                e.target.style.background = "rgba(255, 255, 255, 0.08)";
+              }}
+              onBlur={(e) => {
+                e.target.style.borderColor = "rgba(255, 255, 255, 0.1)";
+                e.target.style.background = "rgba(255, 255, 255, 0.05)";
+              }}
+            >
+              <option value="" style={{ background: "#1a1a3e", color: "#ffffff" }}>-- Select --</option>
+              {categories.map(cat => (
+                <option key={cat.id} value={cat.id} style={{ background: "#1a1a3e", color: "#ffffff" }}>{cat.nom}</option>
+              ))}
+            </select>
+            {formik.errors.categorie_id && <p style={{ color: "#ff6b6b", fontSize: 14, fontWeight: 300 }}>{formik.errors.categorie_id}</p>}
+          </div>
+
+          <div style={{ display: "flex", gap: 16 }}>
+            <button 
+              type="submit" 
+              style={{ 
+                padding: "16px 32px",
+                background: "linear-gradient(135deg, #00d4ff, #7b2ff7)",
+                color: "#ffffff",
+                border: "none",
+                borderRadius: 12,
+                fontSize: 16,
+                fontWeight: 300,
+                letterSpacing: 1,
+                cursor: "pointer",
+                transition: "all 0.3s ease"
+              }}
+              onMouseOver={(e) => {
+                e.target.style.transform = "translateY(-2px)";
+                e.target.style.boxShadow = "0 8px 30px rgba(0, 212, 255, 0.4)";
+              }}
+              onMouseOut={(e) => {
+                e.target.style.transform = "translateY(0)";
+                e.target.style.boxShadow = "none";
+              }}
+            >
+              Save Article
+            </button>
+            <button 
+              type="button"
+              onClick={() => navigate("/admin/articles")}
+              style={{
+                padding: "16px 32px",
+                background: "rgba(255, 255, 255, 0.05)",
+                color: "#ffffff",
+                border: "1px solid rgba(255, 255, 255, 0.1)",
+                borderRadius: 12,
+                fontSize: 16,
+                fontWeight: 300,
+                letterSpacing: 1,
+                cursor: "pointer",
+                transition: "all 0.3s ease"
+              }}
+              onMouseOver={(e) => {
+                e.target.style.background = "rgba(255, 255, 255, 0.1)";
+              }}
+              onMouseOut={(e) => {
+                e.target.style.background = "rgba(255, 255, 255, 0.05)";
+              }}
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
